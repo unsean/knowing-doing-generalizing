@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.npz
+.venv/
+venv/
+
+# cloned reference repos (not ours)
+ARPO/
+research/refs/
+
+# training checkpoints (optimizer states >100MB, duplicate adapters)
+checkpoint-*/
+
+# paper draft kept private
+research/PAPER.md

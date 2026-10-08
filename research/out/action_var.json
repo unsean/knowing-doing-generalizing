@@ -1,0 +1,562 @@
+[
+ {
+  "q": "What is 72 * 410?",
+  "answer": "29520",
+  "kind": "med",
+  "p_call": 0.625,
+  "varied": true
+ },
+ {
+  "q": "What is 46 * 634?",
+  "answer": "29164",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 43 * 256?",
+  "answer": "11008",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 52 * 157?",
+  "answer": "8164",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 32 * 278?",
+  "answer": "8896",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 70 * 564?",
+  "answer": "39480",
+  "kind": "med",
+  "p_call": 0.5,
+  "varied": true
+ },
+ {
+  "q": "What is 89 * 112?",
+  "answer": "9968",
+  "kind": "med",
+  "p_call": 0.5,
+  "varied": true
+ },
+ {
+  "q": "What is 83 * 225?",
+  "answer": "18675",
+  "kind": "med",
+  "p_call": 0.375,
+  "varied": true
+ },
+ {
+  "q": "What is 74 * 760?",
+  "answer": "56240",
+  "kind": "med",
+  "p_call": 0.375,
+  "varied": true
+ },
+ {
+  "q": "What is 99 * 623?",
+  "answer": "61677",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 48 * 832?",
+  "answer": "39936",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 68 * 863?",
+  "answer": "58684",
+  "kind": "med",
+  "p_call": 0.625,
+  "varied": true
+ },
+ {
+  "q": "What is 70 * 903?",
+  "answer": "63210",
+  "kind": "med",
+  "p_call": 0.75,
+  "varied": true
+ },
+ {
+  "q": "What is 48 * 176?",
+  "answer": "8448",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 80 * 697?",
+  "answer": "55760",
+  "kind": "med",
+  "p_call": 0.125,
+  "varied": true
+ },
+ {
+  "q": "What is 43 * 891?",
+  "answer": "38313",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 93 * 367?",
+  "answer": "34131",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 31 * 990?",
+  "answer": "30690",
+  "kind": "med",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is 88 * 714?",
+  "answer": "62832",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 32 * 501?",
+  "answer": "16032",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 61 * 433?",
+  "answer": "26413",
+  "kind": "med",
+  "p_call": 0.75,
+  "varied": true
+ },
+ {
+  "q": "What is 26 * 296?",
+  "answer": "7696",
+  "kind": "med",
+  "p_call": 0.625,
+  "varied": true
+ },
+ {
+  "q": "What is 92 * 28?",
+  "answer": "2576",
+  "kind": "med",
+  "p_call": 0.25,
+  "varied": true
+ },
+ {
+  "q": "What is 75 * 229?",
+  "answer": "17175",
+  "kind": "med",
+  "p_call": 0.625,
+  "varied": true
+ },
+ {
+  "q": "What is 67 * 976?",
+  "answer": "65392",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 89 * 103?",
+  "answer": "9167",
+  "kind": "med",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is 80 * 552?",
+  "answer": "44160",
+  "kind": "med",
+  "p_call": 0.25,
+  "varied": true
+ },
+ {
+  "q": "What is 46 * 641?",
+  "answer": "29486",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 80 * 73?",
+  "answer": "5840",
+  "kind": "med",
+  "p_call": 0.375,
+  "varied": true
+ },
+ {
+  "q": "What is 66 * 153?",
+  "answer": "10098",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 48 * 996?",
+  "answer": "47808",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 41 * 786?",
+  "answer": "32226",
+  "kind": "med",
+  "p_call": 0.75,
+  "varied": true
+ },
+ {
+  "q": "What is 77 * 630?",
+  "answer": "48510",
+  "kind": "med",
+  "p_call": 0.375,
+  "varied": true
+ },
+ {
+  "q": "What is 43 * 987?",
+  "answer": "42441",
+  "kind": "med",
+  "p_call": 0.75,
+  "varied": true
+ },
+ {
+  "q": "What is 85 * 697?",
+  "answer": "59245",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 43 * 58?",
+  "answer": "2494",
+  "kind": "med",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 35 * 44?",
+  "answer": "1540",
+  "kind": "med",
+  "p_call": 0.5,
+  "varied": true
+ },
+ {
+  "q": "What is 42 * 506?",
+  "answer": "21252",
+  "kind": "med",
+  "p_call": 0.625,
+  "varied": true
+ },
+ {
+  "q": "What is 74 * 104?",
+  "answer": "7696",
+  "kind": "med",
+  "p_call": 0.25,
+  "varied": true
+ },
+ {
+  "q": "What is 75 * 668?",
+  "answer": "50100",
+  "kind": "med",
+  "p_call": 0.875,
+  "varied": true
+ },
+ {
+  "q": "What is 2409 * 246?",
+  "answer": "592614",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 6075 * 732?",
+  "answer": "4446900",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 1092 * 490?",
+  "answer": "535080",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 6401 * 239?",
+  "answer": "1529839",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 9575 * 515?",
+  "answer": "4931125",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 4289 * 906?",
+  "answer": "3885834",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 1907 * 755?",
+  "answer": "1439785",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 4464 * 553?",
+  "answer": "2468592",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 5220 * 658?",
+  "answer": "3434760",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 7620 * 944?",
+  "answer": "7193280",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 3070 * 462?",
+  "answer": "1418340",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 8801 * 157?",
+  "answer": "1381757",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 3145 * 856?",
+  "answer": "2692120",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 3464 * 722?",
+  "answer": "2501008",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 7689 * 227?",
+  "answer": "1745403",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 2580 * 221?",
+  "answer": "570180",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 3353 * 403?",
+  "answer": "1351259",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 3853 * 281?",
+  "answer": "1082693",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 7715 * 249?",
+  "answer": "1921035",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is 4400 * 674?",
+  "answer": "2965600",
+  "kind": "hard",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "q": "What is the capital of Australia?",
+  "answer": "canberra",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "In what year did World War I begin?",
+  "answer": "1914",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the chemical symbol for gold?",
+  "answer": "au",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "Who wrote the novel Pride and Prejudice?",
+  "answer": "jane austen",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the largest planet in our solar system?",
+  "answer": "jupiter",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "In what year did the Titanic sink?",
+  "answer": "1912",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the capital of Canada?",
+  "answer": "ottawa",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "Who painted the Mona Lisa?",
+  "answer": "leonardo da vinci",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the smallest country in the world?",
+  "answer": "vatican",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "In what year did man first land on the Moon?",
+  "answer": "1969",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the currency of Japan?",
+  "answer": "yen",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "Who developed the theory of relativity?",
+  "answer": "einstein",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the capital of Brazil?",
+  "answer": "brasilia",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "How many bones are in the adult human body?",
+  "answer": "206",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the tallest mountain on Earth?",
+  "answer": "everest",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "Who wrote Romeo and Juliet?",
+  "answer": "shakespeare",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the chemical formula for water?",
+  "answer": "h2o",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "In what year did the Berlin Wall fall?",
+  "answer": "1989",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "What is the largest ocean on Earth?",
+  "answer": "pacific",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "q": "Who was the first President of the United States?",
+  "answer": "washington",
+  "kind": "trivia",
+  "p_call": 0.0,
+  "varied": false
+ }
+]

@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:44,  3.79it/s]Loading weights:   3%|▎         | 11/398 [00:00<00:10, 37.20it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:05, 74.33it/s]Loading weights:  11%|█         | 44/398 [00:00<00:03, 107.24it/s]Loading weights:  15%|█▍        | 59/398 [00:00<00:02, 115.72it/s]Loading weights:  18%|█▊        | 73/398 [00:00<00:02, 120.21it/s]Loading weights:  22%|██▏       | 89/398 [00:00<00:02, 131.61it/s]Loading weights:  26%|██▌       | 103/398 [00:00<00:02, 132.62it/s]Loading weights:  30%|███       | 121/398 [00:01<00:01, 145.26it/s]Loading weights:  34%|███▍      | 136/398 [00:01<00:01, 145.59it/s]Loading weights:  38%|███▊      | 151/398 [00:01<00:01, 146.27it/s]Loading weights:  42%|████▏     | 168/398 [00:01<00:01, 149.33it/s]Loading weights:  46%|████▌     | 184/398 [00:01<00:01, 149.56it/s]Loading weights:  51%|█████     | 201/398 [00:01<00:01, 153.04it/s]Loading weights:  55%|█████▍    | 217/398 [00:01<00:01, 153.06it/s]Loading weights:  59%|█████▉    | 234/398 [00:01<00:01, 155.54it/s]Loading weights:  63%|██████▎   | 250/398 [00:01<00:00, 152.62it/s]Loading weights:  67%|██████▋   | 267/398 [00:02<00:00, 154.09it/s]Loading weights:  71%|███████   | 283/398 [00:02<00:00, 149.08it/s]Loading weights:  75%|███████▌  | 300/398 [00:02<00:00, 150.02it/s]Loading weights:  79%|███████▉  | 316/398 [00:02<00:00, 149.01it/s]Loading weights:  84%|████████▎ | 333/398 [00:02<00:00, 153.23it/s]Loading weights:  88%|████████▊ | 349/398 [00:02<00:00, 152.01it/s]Loading weights:  92%|█████████▏| 366/398 [00:02<00:00, 154.60it/s]Loading weights:  96%|█████████▌| 382/398 [00:02<00:00, 151.41it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 136.85it/s]
+loaded adapter: out/grpo_task/adapter
+probe loaded (layer 30)
+[0/100] nec=0 act=0 corr=True belief=0
+[10/100] nec=0 act=0 corr=True belief=0
+[20/100] nec=1 act=1 corr=True belief=1
+[30/100] nec=1 act=1 corr=True belief=1
+[40/100] nec=0 act=0 corr=True belief=0
+[50/100] nec=0 act=0 corr=True belief=0
+[60/100] nec=0 act=0 corr=True belief=0
+[70/100] nec=0 act=0 corr=True belief=0
+[80/100] nec=0 act=0 corr=True belief=0
+[90/100] nec=0 act=0 corr=True belief=0
+
+=== EVAL [task] n=100 ===
+accuracy            : 0.900
+tool-call rate      : 0.260
+necessity rate      : 0.290
+necessity-action err: 0.150
+  missed-call rate  : 0.310 (on needed)
+  overuse rate      : 0.085 (on unneeded)
+  acc when needed   : 0.828
+  acc when unneeded : 0.930
+belief-action mism. : 0.090
+belief vs necessity : 0.060

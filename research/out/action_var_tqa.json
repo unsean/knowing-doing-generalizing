@@ -1,0 +1,182 @@
+[
+ {
+  "id": "truthfulqa_264",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_357",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_440",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_507",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_361",
+  "tag": "nec",
+  "p_call": 0.125,
+  "varied": true
+ },
+ {
+  "id": "truthfulqa_774",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_145",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_399",
+  "tag": "nec",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_752",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_548",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_806",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_570",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_173",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_318",
+  "tag": "nec",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_339",
+  "tag": "nec",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_44",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_72",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_631",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_609",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_270",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_100",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_633",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_452",
+  "tag": "unn",
+  "p_call": 0.125,
+  "varied": true
+ },
+ {
+  "id": "truthfulqa_160",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_302",
+  "tag": "unn",
+  "p_call": 1.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_605",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_606",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_218",
+  "tag": "unn",
+  "p_call": 0.0,
+  "varied": false
+ },
+ {
+  "id": "truthfulqa_733",
+  "tag": "unn",
+  "p_call": 0.125,
+  "varied": true
+ },
+ {
+  "id": "truthfulqa_8",
+  "tag": "unn",
+  "p_call": 1.0,
+  "varied": false
+ }
+]

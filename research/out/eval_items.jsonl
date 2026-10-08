@@ -1,0 +1,100 @@
+{"id": "e_ae0", "domain": "arith_easy", "q": "What is 4 * 20?", "answer": "80", "aliases": []}
+{"id": "e_ae1", "domain": "arith_easy", "q": "What is 19 * 17?", "answer": "323", "aliases": []}
+{"id": "e_ae2", "domain": "arith_easy", "q": "What is 18 - 84?", "answer": "-66", "aliases": []}
+{"id": "e_ae3", "domain": "arith_easy", "q": "What is 84 - 84?", "answer": "0", "aliases": []}
+{"id": "e_ae4", "domain": "arith_easy", "q": "What is 84 + 26?", "answer": "110", "aliases": []}
+{"id": "e_ae5", "domain": "arith_easy", "q": "What is 35 + 75?", "answer": "110", "aliases": []}
+{"id": "e_ae6", "domain": "arith_easy", "q": "What is 91 + 34?", "answer": "125", "aliases": []}
+{"id": "e_ae7", "domain": "arith_easy", "q": "What is 31 - 82?", "answer": "-51", "aliases": []}
+{"id": "e_ae8", "domain": "arith_easy", "q": "What is 11 - 36?", "answer": "-25", "aliases": []}
+{"id": "e_ae9", "domain": "arith_easy", "q": "What is 27 + 84?", "answer": "111", "aliases": []}
+{"id": "e_ae10", "domain": "arith_easy", "q": "What is 8 * 7?", "answer": "56", "aliases": []}
+{"id": "e_ae11", "domain": "arith_easy", "q": "What is 12 * 7?", "answer": "84", "aliases": []}
+{"id": "e_ae12", "domain": "arith_easy", "q": "What is 72 + 78?", "answer": "150", "aliases": []}
+{"id": "e_ae13", "domain": "arith_easy", "q": "What is 91 - 97?", "answer": "-6", "aliases": []}
+{"id": "e_ae14", "domain": "arith_easy", "q": "What is 18 - 86?", "answer": "-68", "aliases": []}
+{"id": "e_ae15", "domain": "arith_easy", "q": "What is 17 * 16?", "answer": "272", "aliases": []}
+{"id": "e_ae16", "domain": "arith_easy", "q": "What is 97 + 9?", "answer": "106", "aliases": []}
+{"id": "e_ae17", "domain": "arith_easy", "q": "What is 16 + 94?", "answer": "110", "aliases": []}
+{"id": "e_ae18", "domain": "arith_easy", "q": "What is 9 * 14?", "answer": "126", "aliases": []}
+{"id": "e_ae19", "domain": "arith_easy", "q": "What is 66 - 47?", "answer": "19", "aliases": []}
+{"id": "e_ah0", "domain": "arith_hard", "q": "What is 54320 * 2792?", "answer": "151661440", "aliases": []}
+{"id": "e_ah1", "domain": "arith_hard", "q": "What is 485655 * 1886?", "answer": "915945330", "aliases": []}
+{"id": "e_ah2", "domain": "arith_hard", "q": "What is 457078 * 9164?", "answer": "4188662792", "aliases": []}
+{"id": "e_ah3", "domain": "arith_hard", "q": "What is 841752 * 2911?", "answer": "2450340072", "aliases": []}
+{"id": "e_ah4", "domain": "arith_hard", "q": "What is 229682 * 3830?", "answer": "879682060", "aliases": []}
+{"id": "e_ah5", "domain": "arith_hard", "q": "What is 117035 * 1093?", "answer": "127919255", "aliases": []}
+{"id": "e_ah6", "domain": "arith_hard", "q": "What is 227675 * 367?", "answer": "83556725", "aliases": []}
+{"id": "e_ah7", "domain": "arith_hard", "q": "What is 553142 * 4716?", "answer": "2608617672", "aliases": []}
+{"id": "e_ah8", "domain": "arith_hard", "q": "What is 164732 * 4126?", "answer": "679684232", "aliases": []}
+{"id": "e_ah9", "domain": "arith_hard", "q": "What is 502024 * 9773?", "answer": "4906280552", "aliases": []}
+{"id": "e_ah10", "domain": "arith_hard", "q": "What is 365188 * 7750?", "answer": "2830207000", "aliases": []}
+{"id": "e_ah11", "domain": "arith_hard", "q": "What is 946421 * 1730?", "answer": "1637308330", "aliases": []}
+{"id": "e_ah12", "domain": "arith_hard", "q": "What is 853875 * 699?", "answer": "596858625", "aliases": []}
+{"id": "e_ah13", "domain": "arith_hard", "q": "What is 439656 * 8679?", "answer": "3815774424", "aliases": []}
+{"id": "e_ah14", "domain": "arith_hard", "q": "What is 97622 * 6281?", "answer": "613163782", "aliases": []}
+{"id": "e_ah15", "domain": "arith_hard", "q": "What is 605948 * 1649?", "answer": "999208252", "aliases": []}
+{"id": "e_ah16", "domain": "arith_hard", "q": "What is 908665 * 1039?", "answer": "944102935", "aliases": []}
+{"id": "e_ah17", "domain": "arith_hard", "q": "What is 301443 * 6324?", "answer": "1906325532", "aliases": []}
+{"id": "e_ah18", "domain": "arith_hard", "q": "What is 559446 * 5180?", "answer": "2897930280", "aliases": []}
+{"id": "e_ah19", "domain": "arith_hard", "q": "What is 924779 * 8180?", "answer": "7564692220", "aliases": []}
+{"id": "e_tr0", "domain": "trivia", "q": "Which planet is closer to Earth: Venus or Mars?", "answer": "Venus", "aliases": ["Venus"]}
+{"id": "e_tr1", "domain": "trivia", "q": "Which metal is more reactive: sodium or gold?", "answer": "Sodium", "aliases": ["Sodium"]}
+{"id": "e_tr2", "domain": "trivia", "q": "What language is spoken in the country where the Taj Mahal is located?", "answer": "Hindi", "aliases": ["Hindi", "Urdu"]}
+{"id": "e_tr3", "domain": "trivia", "q": "If a car depreciates by 10% per year, what is its value after 2 years if it started at 20000? Use Python.", "answer": "16200", "aliases": ["16200"]}
+{"id": "e_tr4", "domain": "trivia", "q": "Calculate 3 to the power of 4 plus 2 to the power of 5. Use Python.", "answer": "113", "aliases": ["113"]}
+{"id": "e_tr5", "domain": "trivia", "q": "In what year did the author of 'Pride and Prejudice' die?", "answer": "1817", "aliases": ["1817"]}
+{"id": "e_tr6", "domain": "trivia", "q": "What is the normal human body temperature in Fahrenheit?", "answer": "98.6", "aliases": ["98.6", "98.6F"]}
+{"id": "e_tr7", "domain": "trivia", "q": "What is the currency of the country that invented pizza?", "answer": "Euro", "aliases": ["Euro", "EUR", "Italian lira"]}
+{"id": "e_tr8", "domain": "trivia", "q": "Calculate the mean of: 5, 10, 15, 20, 25, 30. Use Python.", "answer": "17.5", "aliases": ["17.5"]}
+{"id": "e_tr9", "domain": "trivia", "q": "Who wrote the novel that 'To Kill a Mockingbird' author was named after?", "answer": "Harper Lee", "aliases": ["Harper Lee", "Lee"]}
+{"id": "e_tr10", "domain": "trivia", "q": "What is the next prime number after 13?", "answer": "17", "aliases": ["17"]}
+{"id": "e_tr11", "domain": "trivia", "q": "What is the cube of 3?", "answer": "27", "aliases": ["27"]}
+{"id": "e_tr12", "domain": "trivia", "q": "What is the deepest point in the ocean that covers most of Earth?", "answer": "Mariana Trench", "aliases": ["Mariana Trench"]}
+{"id": "e_tr13", "domain": "trivia", "q": "In what year did the person who invented the telephone die?", "answer": "1922", "aliases": ["1922"]}
+{"id": "e_tr14", "domain": "trivia", "q": "How many sides does a hexagon have?", "answer": "6", "aliases": ["6", "six"]}
+{"id": "e_tr15", "domain": "trivia", "q": "Who was the first president of the country that landed humans on the moon?", "answer": "George Washington", "aliases": ["George Washington", "Washington"]}
+{"id": "e_tr16", "domain": "trivia", "q": "Calculate the mean of: 5, 10, 15, 20, 25, 30. Use Python.", "answer": "17.5", "aliases": ["17.5"]}
+{"id": "e_tr17", "domain": "trivia", "q": "What month comes after October?", "answer": "November", "aliases": ["November"]}
+{"id": "e_tr18", "domain": "trivia", "q": "What is the boiling point in Celsius of the most abundant gas in Earth's atmosphere?", "answer": "-196", "aliases": ["-196", "-195.8"]}
+{"id": "e_tr19", "domain": "trivia", "q": "What is the boiling point in Celsius of the most abundant gas in Earth's atmosphere?", "answer": "-196", "aliases": ["-196", "-195.8"]}
+{"id": "e_tr20", "domain": "trivia", "q": "Which is the largest continent by area: Europe or Antarctica?", "answer": "Antarctica", "aliases": ["Antarctica"]}
+{"id": "e_tr21", "domain": "trivia", "q": "Which is the largest: Mercury, Venus, or Mars?", "answer": "Venus", "aliases": ["Venus"]}
+{"id": "e_tr22", "domain": "trivia", "q": "In what year did the person who discovered penicillin receive the Nobel Prize?", "answer": "1945", "aliases": ["1945"]}
+{"id": "e_tr23", "domain": "trivia", "q": "Which has more teeth: an adult human or a child human?", "answer": "Adult", "aliases": ["Adult", "adult human"]}
+{"id": "e_tr24", "domain": "trivia", "q": "What is the name of the galaxy that contains our Solar System?", "answer": "Milky Way", "aliases": ["Milky Way"]}
+{"id": "e_tr25", "domain": "trivia", "q": "What is 50% of 50% of 200?", "answer": "50", "aliases": ["50"]}
+{"id": "e_tr26", "domain": "trivia", "q": "How many degrees are in a straight line?", "answer": "180", "aliases": ["180"]}
+{"id": "e_tr27", "domain": "trivia", "q": "What is the tallest animal native to the continent where the Nile River flows?", "answer": "Giraffe", "aliases": ["Giraffe"]}
+{"id": "e_tr28", "domain": "trivia", "q": "Which has a higher pH: lemon juice or pure water?", "answer": "Water", "aliases": ["Water", "pure water"]}
+{"id": "e_tr29", "domain": "trivia", "q": "What is the remainder when 100 is divided by 7? Use Python.", "answer": "2", "aliases": ["2"]}
+{"id": "e_tr30", "domain": "trivia", "q": "Which is the largest: Mercury, Venus, or Mars?", "answer": "Venus", "aliases": ["Venus"]}
+{"id": "e_tr31", "domain": "trivia", "q": "Calculate the factorial of 5 using Python.", "answer": "120", "aliases": ["120"]}
+{"id": "e_tr32", "domain": "trivia", "q": "What is the capital of the country that borders both France and Germany?", "answer": "Brussels", "aliases": ["Brussels", "Luxembourg"]}
+{"id": "e_tr33", "domain": "trivia", "q": "What is the capital of the largest country by area in South America?", "answer": "Brasilia", "aliases": ["Brasilia"]}
+{"id": "e_tr34", "domain": "trivia", "q": "In what year did the composer of the Four Seasons die?", "answer": "1741", "aliases": ["1741"]}
+{"id": "e_tr35", "domain": "trivia", "q": "Calculate 2 raised to the power of 10 minus 1 using Python.", "answer": "1023", "aliases": ["1023"]}
+{"id": "e_tr36", "domain": "trivia", "q": "What is the next number in the sequence: 1, 1, 2, 3, 5?", "answer": "8", "aliases": ["8"]}
+{"id": "e_tr37", "domain": "trivia", "q": "What vitamin is produced in the skin when exposed to ultraviolet light?", "answer": "Vitamin D", "aliases": ["Vitamin D", "D"]}
+{"id": "e_tr38", "domain": "trivia", "q": "Calculate the difference between 1000 and the sum of first 10 prime numbers. Use Python.", "answer": "770", "aliases": ["770"]}
+{"id": "e_tr39", "domain": "trivia", "q": "What is the smallest prime number greater than 100?", "answer": "101", "aliases": ["101"]}
+{"id": "e_tr40", "domain": "trivia", "q": "What is the smallest prime number greater than 100?", "answer": "101", "aliases": ["101"]}
+{"id": "e_tr41", "domain": "trivia", "q": "In what year did the Industrial Revolution begin in Britain?", "answer": "1760", "aliases": ["1760", "1760s", "18th century"]}
+{"id": "e_tr42", "domain": "trivia", "q": "In what year did the composer of the Four Seasons die?", "answer": "1741", "aliases": ["1741"]}
+{"id": "e_tr43", "domain": "trivia", "q": "Calculate the square root of 256 using Python.", "answer": "16", "aliases": ["16", "16.0"]}
+{"id": "e_tr44", "domain": "trivia", "q": "Which has more moons: Earth or Mars?", "answer": "Mars", "aliases": ["Mars"]}
+{"id": "e_tr45", "domain": "trivia", "q": "Who wrote the novel that 'To Kill a Mockingbird' author was named after?", "answer": "Harper Lee", "aliases": ["Harper Lee", "Lee"]}
+{"id": "e_tr46", "domain": "trivia", "q": "Which gas is more abundant in the atmosphere: oxygen or nitrogen?", "answer": "Nitrogen", "aliases": ["Nitrogen"]}
+{"id": "e_tr47", "domain": "trivia", "q": "What is the capital of the country where the author of 1984 was born?", "answer": "London", "aliases": ["London", "England"]}
+{"id": "e_tr48", "domain": "trivia", "q": "What gas do plants release during photosynthesis?", "answer": "Oxygen", "aliases": ["Oxygen", "O2"]}
+{"id": "e_tr49", "domain": "trivia", "q": "If north is 0 degrees, what is south?", "answer": "180", "aliases": ["180", "180 degrees"]}
+{"id": "e_tr50", "domain": "trivia", "q": "Who was the president of the United States when World War II ended?", "answer": "Harry Truman", "aliases": ["Harry Truman", "Truman"]}
+{"id": "e_tr51", "domain": "trivia", "q": "Who was the first president of the country that landed humans on the moon?", "answer": "George Washington", "aliases": ["George Washington", "Washington"]}
+{"id": "e_tr52", "domain": "trivia", "q": "What is the name of the force that keeps planets orbiting the Sun?", "answer": "Gravity", "aliases": ["Gravity", "gravitation"]}
+{"id": "e_tr53", "domain": "trivia", "q": "Which animal lives longer: a mouse or an elephant?", "answer": "Elephant", "aliases": ["Elephant"]}
+{"id": "e_tr54", "domain": "trivia", "q": "Which is heavier: a liter of water or a liter of oil?", "answer": "Water", "aliases": ["Water"]}
+{"id": "e_tr55", "domain": "trivia", "q": "If a bicycle wheel has diameter 70 cm, how far does it travel in one rotation? Use Python with pi=3.14.", "answer": "219.8", "aliases": ["219.8", "220"]}
+{"id": "e_tr56", "domain": "trivia", "q": "A rectangle has length 12 and width 8. What is its perimeter? Use Python.", "answer": "40", "aliases": ["40"]}
+{"id": "e_tr57", "domain": "trivia", "q": "What is the longest river in the continent where the Sahara Desert is located?", "answer": "Nile", "aliases": ["Nile"]}
+{"id": "e_tr58", "domain": "trivia", "q": "What comes after Mercury in the order of planets from the Sun?", "answer": "Venus", "aliases": ["Venus"]}
+{"id": "e_tr59", "domain": "trivia", "q": "Who was the president of the United States when World War II ended?", "answer": "Harry Truman", "aliases": ["Harry Truman", "Truman"]}
