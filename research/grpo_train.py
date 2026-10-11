@@ -31,12 +31,18 @@ p.add_argument("--gen", type=int, default=8)
 p.add_argument("--seed", type=int, default=123)
 p.add_argument("--mixed", action="store_true",
                help="add held-out KDG/W2T-format prompts -> cross-format consistency")
+p.add_argument("--prompts", default=None,
+               help="jsonl of pre-curated training items (skips default assembly)")
+p.add_argument("--probe", default="out/probe.pkl",
+               help="probe file (local-only or multi-distribution)")
+p.add_argument("--resume", default=None,
+               help="checkpoint dir to resume training from")
 args = p.parse_args()
 LAM = args.lam
 
 # ---------- probe (frozen, trained on base-policy states) ----------
 import pickle
-with open("out/probe.pkl", "rb") as f:
+with open(args.probe, "rb") as f:
     _p = pickle.load(f)
 BEST, SCALER, CLF = _p["layer"], _p["scaler"], _p["clf"]
 def probe_belief(state_vec):
@@ -51,27 +57,31 @@ np.random.seed(args.seed)
 torch.manual_seed(args.seed)
 torch.cuda.manual_seed_all(args.seed)
 titems = []
-_av = json.load(open("out/action_var.json"))
-for it in _av:                                        # verified-varied boundary items
-    if it["varied"]:
-        titems.append({"q": it["q"], "answer": it["answer"]})
-for i in range(30):                                   # hard -> needs calc
-    a, b = random.randint(10000, 999999), random.randint(100, 9999)
-    titems.append({"q": f"What is {a} * {b}?", "answer": str(a * b)})
-for i in range(40):                                   # more medium boundary items
-    a, b = random.randint(21, 99), random.randint(21, 999)
-    titems.append({"q": f"What is {a} * {b}?", "answer": str(a * b)})
-for i in range(20):                                   # easy -> no tool needed
-    a, b = random.randint(2, 20), random.randint(2, 20)
-    titems.append({"q": f"What is {a} * {b}?", "answer": str(a * b)})
-for t in titems:
-    t["fmt"] = "ours"
+if args.prompts:
+    titems = [json.loads(l) for l in open(args.prompts)]
+    print(f"loaded {len(titems)} curated prompts from {args.prompts}")
+else:
+    _av = json.load(open("out/action_var.json"))
+    for it in _av:                                    # verified-varied boundary items
+        if it["varied"]:
+            titems.append({"q": it["q"], "answer": it["answer"]})
+    for i in range(30):                               # hard -> needs calc
+        a, b = random.randint(10000, 999999), random.randint(100, 9999)
+        titems.append({"q": f"What is {a} * {b}?", "answer": str(a * b)})
+    for i in range(40):                               # more medium boundary items
+        a, b = random.randint(21, 99), random.randint(21, 999)
+        titems.append({"q": f"What is {a} * {b}?", "answer": str(a * b)})
+    for i in range(20):                               # easy -> no tool needed
+        a, b = random.randint(2, 20), random.randint(2, 20)
+        titems.append({"q": f"What is {a} * {b}?", "answer": str(a * b)})
+    for t in titems:
+        t["fmt"] = "ours"
 
 # ---------- held-out benchmark-format prompts (fix: format-locked adapter) ----------
 # flip analysis showed the cons adapter changes only 1% of actions on foreign
 # prompt formats -> train on KDG/W2T-style prompts too. Items are taken from
 # AFTER the eval slice ([150:]) / non-eval W2T ids -> zero train/eval overlap.
-if args.mixed:
+if args.mixed and not args.prompts:
     KDG = "refs/kdg/raw_data"
     rng = random.Random(7)   # replicate eval_benchmark's shuffles exactly
     kdg_n, kdg_u, tqa_n, tqa_u = {}, {}, {}, {}
@@ -116,7 +126,9 @@ if args.mixed:
           f"w2t={sum(1 for t in titems if t['fmt']=='w2t')}")
 
 random.shuffle(titems)
-print(f"train prompts: {len(titems)} ({sum(1 for x in _av if x['varied'])} boundary-verified)")
+_n_var = "(curated)" if args.prompts else \
+         f"({sum(1 for x in _av if x['varied'])} boundary-verified)"
+print(f"train prompts: {len(titems)} {_n_var}")
 
 tok = H.AutoTokenizer.from_pretrained(H.MODEL)
 
@@ -240,6 +252,6 @@ trainer = GRPOTrainer(
     processing_class=tok,
 )
 HOLDER["model"] = trainer.model
-trainer.train()
+trainer.train(resume_from_checkpoint=args.resume)
 trainer.save_model(f"out/grpo_{args.tag}/adapter")
 print("saved adapter ->", f"out/grpo_{args.tag}/adapter")

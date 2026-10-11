@@ -84,16 +84,19 @@ Task-only RL reward was **flat (std=0)**: model already achieves ~100% task accu
 Both adapters evaluated on the ORIGINAL benchmark items — same items as the
 pre-training gap measurement, necessity labels ground-truthed by the papers:
 
-| Benchmark (n) | Base | Cons λ=0.3 | ConsMix λ=0.3 |
-|---|---|---|---|
-| KDG (600) | 47.2% | 47.0% | 47.2% |
-| └ arith (300) | 49.7% | 49.0% | 49.7% |
-| └ TQA (300) | 44.7% | 45.0% | 44.7% |
-| W2T (120) | 41.7% | 41.7% | 40.8% |
-| **Paired bootstrap (720 shared)** | — | **-0.001 [-0.008,+0.006]** | -0.001 [-0.007,+0.003] |
+| Benchmark (n) | Base | Cons λ=0.3 | ConsMix λ=0.3 | ConsMix2 λ=0.3 | ConsMix3 λ=0.3 |
+|---|---|---|---|---|---|
+| KDG (600) | 47.2% | 47.0% | 47.2% | 46.8% | **45.8%** |
+| └ arith (300) | 49.7% | 49.0% | 49.7% | 49.3% | **41.7%** |
+| └ TQA (300) | 44.7% | 45.0% | 44.7% | 44.3% | 50.0% |
+| W2T (120) | 41.7% | 41.7% | 40.8% | 41.7% | **40.0%** |
+| **Paired bootstrap (720 shared)** | — | **-0.001 [-0.008,+0.006]** | -0.001 [-0.007,+0.003] | **-0.003 [-0.008,+0.003]** | **-0.014 [-0.061,+0.036]** |
 
-Action-flip analysis: cons flips 7/720 (1.0%), consmix 3/720 (0.4%) — the LoRA
-adaptation is largely inert on foreign prompt formats.
+Action-flip analysis: cons flips 7/720 (1.0%), consmix 3/720 (0.4%), consmix2
+4/720 (0.6%) — the LoRA adaptation is largely inert on foreign prompt formats,
+even when the reward probe itself is distribution-matched (consmix2).
+**consmix3 flips 322/720 (44.7%)** — the first variant that actually moves the
+policy on foreign formats — but the movement overshoots (see §5.6).
 
 ### Root-cause decomposition (KEY FINDING)
 
@@ -102,32 +105,85 @@ On the benchmark distributions:
 
 | | KDG arith | KDG TQA | W2T |
 |---|---|---|---|
-| probe belief vs true necessity agree | 0.51 (random) | 0.56 | 0.64 |
-| action vs probe belief agree | **0.99** | 0.90 | 0.94 |
+| local-probe belief vs true necessity agree | 0.51 (random) | 0.56 | 0.64 |
+| action vs local-probe belief agree | **0.99** | 0.90 | 0.94 |
 
-**The model already acts consistently with its probed belief on benchmarks —
-the residual gap is that the belief itself is miscalibrated out-of-domain.**
-An action-belief consistency reward cannot repair belief-truth error, so
-benchmark transfer is ~zero by construction. In-domain the probe IS accurate
-(AUROC 0.990) and there the same reward does help (14→12%).
+**Under the LOCAL probe, the model looks obedient — but the belief is
+miscalibrated out-of-domain.** That diagnosis predicted: fix the probe →
+transfer should follow. We tested it (consmix2): a mixed-domain probe trained
+on held-out local+KDG+W2T states (n=598, layer 21, pooled AUROC 0.873) yields:
+
+| | KDG arith | KDG TQA | W2T |
+|---|---|---|---|
+| mix-probe belief vs true necessity agree | 0.80 | 0.76 | 0.87 |
+| consmix2 action vs mix-probe belief agree | **0.47** | **0.52** | 0.63 |
+
+**The real knowing-doing gap was MASKED.** The old probe's errors correlated
+with the model's action prior (both saturated toward "call"), inflating the
+obedience estimate. Under a calibrated probe, action–belief agreement on
+benchmarks is only ~0.5 — the policy genuinely does not act on its (now
+correct) belief out-of-format. Transfer is bounded by TWO mechanisms: probe
+calibration (fixed ✓) AND policy obedience to a correct belief (open ✗ —
+80 GRPO steps with sparse reward variance do not move a saturated policy).
+
+## 5.6 ConsMix3 — dense disagreement signal (final run)
+
+The calibration+sparse-signal diagnosis predicted: curate prompts by measured
+action–belief disagreement → every GRPO step carries signal → policy moves.
+We built that set (486 held-out candidates scored by 8 rollouts + probe_mix;
+258 kept, mean disagreement 0.92; KDG+TQA+W2T+local, all disjoint from eval)
+and trained 160/250 steps (run truncated by VRAM OOM; checkpoint evaluated).
+
+**The hypothesis was right about movement**: 322/720 actions flip —
+arithmetic tool-call rate 0.99→0.28, arithmetic mismatch 49.7%→41.7%.
+
+**But wrong about direction**: disagreement mass was dominated by overuse
+cases (belief=0 vs always-call), so the policy learned a global "call less"
+prior, not per-context discrimination:
+
+| | Base | ConsMix3 |
+|---|---|---|
+| KDG overuse | 55.3% | **10.0%** |
+| KDG missed-call | 39.0% | **81.7%** |
+| TQA tool-call | 16.7% | **0.0%** (never calls) |
+| W2T overuse | 91.8% | 30.6% |
+| W2T missed-call | 7.0% | 46.5% |
+
+Net effect: −1.4 pts mismatch, CI [−0.061,+0.036] — still not significant.
+Three-layer conclusion: probe calibration (fixed ✓), optimization pressure
+(fixed ✓ — the policy *can* move), **balanced bidirectional correction (open ✗)**
+— a scalar consistency reward pushed on disagreement-curated prompts corrects
+along the dominant error axis only.
 
 ## 6. Honest Assessment
 
 **Works (in-domain)**: gap reduced 14→12%, overuse 5.7→4.2%, accuracy preserved, probe discarded at deployment.
 
-**Does NOT transfer**: on paper benchmarks (n=720 paired) the adapter changes
-~1% of actions and mismatch is unchanged (-0.001, tight CI). Mixed-format
-retraining (80 held-out KDG/W2T prompts, 198 total) did NOT fix it either —
-because the bottleneck is the probe's belief accuracy out-of-domain
-(agreement 0.51-0.64), not the policy.
+**Does NOT transfer (net)**: on paper benchmarks (n=720 paired) every variant
+leaves pooled mismatch statistically unchanged. Mixed-format retraining did
+NOT fix it, neither did a distribution-matched probe (consmix2: 4/720 flips),
+and disagreement-curated dense-signal training (consmix3: 322/720 flips)
+moves the policy but only along the dominant error axis — overuse collapses,
+missed calls explode, Δ−1.4 pts CI includes 0.
 
 **The complete story**: consistency training teaches action to follow belief
-(works), but belief itself doesn't generalize across distributions
-(the probe is the binding constraint).
+(works in-domain); on foreign formats the earlier "obedient" reading was an
+artifact of a miscalibrated probe whose errors agreed with the action prior.
+Calibrating the probe reveals the policy truly ignores its belief OOD
+(~50% agreement), and 80-step GRPO under sparse reward variance cannot
+flip a saturated policy. Two bottlenecks, not one.
+
+**The complete three-layer boundary**: (1) probe must be calibrated on the
+target distribution (fixed via probe_mix); (2) training must carry dense
+signal where policy disagrees with belief (fixed via disagreement curation —
+proved the saturated policy is movable, 45% flips); (3) the correction must
+be *balanced* across error types — open problem: scalar reward + overuse-
+dominated disagreement mass yields a directional (not discriminative) shift.
 
 **Limitations**: single model (4B instruct), LoRA not full FT, single seed per
-config, probe trained only on local-format states; W2T/TQA tool calls treated
-as successful delegation in reward (can't verify foreign tools).
+config; consmix3 truncated at 160/250 steps by VRAM OOM; GRPO gives zero
+advantage on fully saturated prompts; W2T/TQA tool calls treated as
+successful delegation in reward (can't verify foreign tools).
 
 ## 7. Novelty (careful claim)
 
@@ -138,5 +194,7 @@ Internal signals as RL rewards exist (PAIR arXiv:2605.17877, ReBel arXiv:2605.20
 - Pipeline: `harness.py, build_data.py, gen_labels.py, rollout_actions.py, probe.py`
 - Validation: `validate_w2t.py, validate_kdg.py, action_var.py`
 - Training/eval: `grpo_train.py, eval_final.py`
-- Benchmark eval: `eval_benchmark.py` -> `out/bench_{base,cons,consmix}.jsonl`
-- Results: `out/{phase1_result,w2t_result,kdg_result}.json`, `out/eval_{base,task,cons}.jsonl`, adapters in `out/grpo_{task,cons,cons2,consmix}/adapter`
+- Benchmark eval: `eval_benchmark.py` -> `out/bench_{base,cons,consmix,consmix2,consmix3}.jsonl`
+- Mixed probe: `probe_mix_data.py` (held-out capture), `probe_mix.py` -> `out/probe_mix.pkl` (layer 21, AUROC 0.873 pooled)
+- Disagreement curation: `curate_disagree.py` -> `out/train_consmix3.jsonl` (258 prompts, mean disagreement 0.92)
+- Results: `out/{phase1_result,w2t_result,kdg_result}.json`, `out/eval_{base,task,cons}.jsonl`, adapters in `out/grpo_{task,cons,cons2,consmix,consmix2}/adapter` + `out/grpo_consmix3/checkpoint-160`

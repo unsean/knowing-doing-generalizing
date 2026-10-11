@@ -161,6 +161,9 @@ if args.pair_vs:
     lo, hi = np.percentile(boot, [2.5, 97.5])
     print(f"\nPAIRED bootstrap vs '{args.pair_vs}' on n={len(pairs)} shared items:")
     print(f"  mean mismatch diff = {d.mean():+.3f}   95% CI [{lo:+.3f}, {hi:+.3f}]")
-    print("  (CI excludes 0 -> statistically significant)")
+    if lo > 0 or hi < 0:
+        print("  (CI excludes 0 -> statistically significant)")
+    else:
+        print("  (CI includes 0 -> not statistically significant)")
 
 print(f"\nsaved out/bench_{args.tag}.jsonl")

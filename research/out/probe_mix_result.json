@@ -1,0 +1,18 @@
+{
+  "best_layer": 21,
+  "pooled_auroc": 0.8731288729939156,
+  "per_domain": {
+    "w2t/RetrieverEnv": 0.6666666666666666,
+    "kdg/truthfulqa": 0.7869,
+    "w2t/DateTimeEnv": 1.0,
+    "w2t/StatisticsEnv": 1.0,
+    "w2t/GameRuleEnv": 0.5,
+    "kdg/math_arithmetic_union": 0.841,
+    "w2t/CountingEnv": 0.3333333333333333,
+    "w2t/HistoricalYearEnv": 1.0,
+    "w2t/MatrixEnv": 1.0,
+    "local": 0.958610495195861,
+    "w2t/CodeExecutorEnv": 0.0,
+    "w2t/CalculatorEnv": 1.0
+  }
+}
