@@ -8,9 +8,10 @@ We investigate whether reinforcement learning (GRPO) with an internal belief con
 
 ## Findings
 
-- **Knowing**: tool necessity is linearly decodable from hidden states (AUROC 0.990 in-domain).
+- **Knowing**: tool necessity is linearly decodable from hidden states (AUROC 0.990 in-domain, 0.873 pooled cross-distribution).
 - **Doing**: consistency reward improves in-domain decisions (mismatch 14%→12%, overuse 5.7%→4.2%) while task-only reward yields zero gradient under tool-call saturation.
-- **Generalizing**: the learned behavior does not transfer to the original benchmark distributions (paired Δ ≈ 0, n = 720); decomposition shows benchmark actions already follow probed belief (90–99%) while belief–label agreement is only 51–64% — the bottleneck is probe calibration under distribution shift, not action obedience.
+- **Generalizing**: the learned behavior does not transfer (paired Δ ≈ 0, n = 720) — and the diagnosis survives a six-configuration falsification chain across three supervision paradigms (GRPO reward, constructed DPO pairs, verbalized-belief SFT): signal density, directional balance, optimizer class, and label noise are all ruled out. Every variant converges to a shifted global call-rate prior, never a conditional decision.
+- **Oracle bound**: routing actions directly from the calibrated probe at inference halves the error (KDG 23.5%, W2T 13.3%; paired Δ −24.4pp, the only significant improvement) — the decoded boundary is *usable*, so the residual gap is entirely an **internalization bottleneck**, not an instrument or data failure.
 
 ## Structure
 
@@ -21,12 +22,22 @@ research/            # all code
   gen_labels.py      # empirical necessity labeling (model-adaptive)
   rollout_actions.py # hidden-state capture + action rollouts
   probe.py           # per-layer probe training, AUROC
+  probe_mix.py       # mixed-domain (calibrated) probe
   grpo_train.py      # GRPO training (task / consistency / mixed-format)
+  curate_disagree.py # disagreement-curated prompts (consmix3)
+  balance_curate.py  # direction-balanced prompts (consmix4)
+  build_dpo_pairs.py # belief-constructed DPO pairs (consmix5)
+  build_dpo_true.py  # ground-truth relabeled pairs (consmix6)
+  build_sft_data.py  # BELIEF-prefixed completions (consmix7)
+  dpo_train.py       # DPO training
+  sft_train.py       # SFT training (completion-only loss)
   eval_final.py      # held-out local evaluation
   eval_benchmark.py  # paired KDG/W2T benchmark evaluation + bootstrap CI
-  validate_*.py      # original-paper validation protocols
-  out/               # trained adapters, probe, eval records (*.npz not tracked)
-  PAPER.md           # paper draft
+  eval_oracle.py     # probe-routed oracle bound (no training)
+  make_figures.py    # paper figures from bench records
+  out/               # adapters, probes, eval records, figures (*.npz not tracked)
+  PAPER.md           # paper draft (kept private)
+  paper.tex          # IEEE conference version (kept private)
   REPORT.md          # technical report
   RUNBOOK.md         # reproduction commands
 ```
