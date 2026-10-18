@@ -9,7 +9,7 @@ VARS = [('base', 'Base'), ('cons', 'Cons'), ('consmix', 'ConsMix'),
         ('consmix2', 'ConsMix2'), ('consmix3', 'ConsMix3'),
         ('consmix4', 'ConsMix4'), ('consmix5', 'ConsMix5'),
         ('consmix6', 'ConsMix6'), ('consmix7', 'ConsMix7'),
-        ('oracle', 'Oracle')]
+        ('steer10', 'Steer α=1.0'), ('oracle', 'Oracle')]
 DOMS = [('math_arithmetic_union', 'KDG-arith'), ('truthfulqa', 'KDG-TQA')]
 
 def load(tag):
@@ -49,7 +49,7 @@ def paired_delta(tag, B=2000, seed=7):
 # ---------- Fig 1: mismatch per domain ----------
 groups = ['KDG-arith', 'KDG-TQA', 'W2T']
 sel = ['base', 'cons', 'consmix2', 'consmix3', 'consmix4', 'consmix5',
-       'consmix6', 'consmix7', 'oracle']
+       'consmix6', 'consmix7', 'steer10', 'oracle']
 labels = dict(VARS)
 fig, ax = plt.subplots(figsize=(7.2, 3.4))
 x = np.arange(len(groups)); w = 0.085
@@ -72,6 +72,7 @@ for i, t in enumerate(tags):
     m, lo, hi = paired_delta(t)
     sig = hi < 0 or lo > 0
     c = 'black' if t == 'oracle' else ('tab:green' if sig else 'tab:gray')
+    if t == 'steer10': c = 'tab:blue'
     ax.errorbar(m * 100, len(tags) - i, xerr=[[(m - lo) * 100], [(hi - m) * 100]],
                 fmt='o', color=c, capsize=3, ms=5)
 ax.axvline(0, ls='--', c='red', lw=1)

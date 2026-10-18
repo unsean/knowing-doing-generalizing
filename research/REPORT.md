@@ -84,13 +84,13 @@ Task-only RL reward was **flat (std=0)**: model already achieves ~100% task accu
 Both adapters evaluated on the ORIGINAL benchmark items — same items as the
 pre-training gap measurement, necessity labels ground-truthed by the papers:
 
-| Benchmark (n) | Base | Cons λ=0.3 | ConsMix λ=0.3 | ConsMix2 λ=0.3 | ConsMix3 λ=0.3 | ConsMix4 λ=0.3 | ConsMix5 DPO | ConsMix6 DPO-true | ConsMix7 SFT-verb |
-|---|---|---|---|---|---|---|---|---|---|---|
-| KDG (600) | 47.2% | 47.0% | 47.2% | 46.8% | **45.8%** | 48.2% | **45.2%** | 45.5% | **45.2%** |
-| └ arith (300) | 49.7% | 49.0% | 49.7% | 49.3% | **41.7%** | 49.7% | 49.3% | 49.7% | 50.0% |
-| └ TQA (300) | 44.7% | 45.0% | 44.7% | 44.3% | 50.0% | 46.7% | **41.0%** | **41.3%** | **40.3%** |
-| W2T (120) | 41.7% | 41.7% | 40.8% | 41.7% | **40.0%** | 40.0% | **40.8%** | 41.7% | **40.0%** |
-| **Paired bootstrap (720 shared)** | — | **-0.001 [-0.008,+0.006]** | -0.001 [-0.007,+0.003] | **-0.003 [-0.008,+0.003]** | **-0.014 [-0.061,+0.036]** | +0.006 [-0.035,+0.049] | **-0.018 [-0.050,+0.015]** | -0.014 [-0.033,+0.007] | **-0.019 [-0.043,+0.006]** |
+| Benchmark (n) | Base | Cons λ=0.3 | ConsMix λ=0.3 | ConsMix2 λ=0.3 | ConsMix3 λ=0.3 | ConsMix4 λ=0.3 | ConsMix5 DPO | ConsMix6 DPO-true | ConsMix7 SFT-verb | Steer α=1.0† |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| KDG (600) | 47.2% | 47.0% | 47.2% | 46.8% | **45.8%** | 48.2% | **45.2%** | 45.5% | **45.2%** | **38.3%** |
+| └ arith (300) | 49.7% | 49.0% | 49.7% | 49.3% | **41.7%** | 49.7% | 49.3% | 49.7% | 50.0% | 46.3% |
+| └ TQA (300) | 44.7% | 45.0% | 44.7% | 44.3% | 50.0% | 46.7% | **41.0%** | **41.3%** | **40.3%** | **30.3%** |
+| W2T (120) | 41.7% | 41.7% | 40.8% | 41.7% | **40.0%** | 40.0% | **40.8%** | 41.7% | **40.0%** | **14.2%** |
+| **Paired bootstrap (720 shared)** | — | **-0.001 [-0.008,+0.006]** | -0.001 [-0.007,+0.003] | **-0.003 [-0.008,+0.003]** | **-0.014 [-0.061,+0.036]** | +0.006 [-0.035,+0.049] | **-0.018 [-0.050,+0.015]** | -0.014 [-0.033,+0.007] | **-0.019 [-0.043,+0.006]** | **-0.119 [-0.153,-0.083]** |
 
 Action-flip analysis: cons flips 7/720 (1.0%), consmix 3/720 (0.4%), consmix2
 4/720 (0.6%) — the LoRA adaptation is largely inert on foreign prompt formats,
@@ -107,6 +107,8 @@ by ground-truth necessity (ruling out probe label noise); same global drift
 (see §5.9).
 **consmix7 (verbalized-belief SFT) flips 74/720 (10.3%)** — the BELIEF prefix
 never transfers (0/720 emitted) and behavior drifts global again (see §5.11).
+**steer α=1.0† flips 380/720 (52.8%)** — belief-conditional activation steering;
+inference-time intervention, not a trained variant (see §5.12).
 
 ### Root-cause decomposition (KEY FINDING)
 
@@ -295,6 +297,34 @@ The study's experiment space is now exhausted: three supervision paradigms
 — all converge to the same global-prior drift while the oracle bound
 (23.5%/13.3%) sits far below every trained policy.
 
+## 5.12 Activation steering — the direction is causal, and it works
+
+The oracle bound routes the ACTION; steering tests whether the probe
+DIRECTION is causally usable by the policy's own computation.
+`steer_eval.py` adds sign(belief)·α·ŵ (unit probe direction in raw
+activation space) to the layer-21 residual stream during generation.
+
+Phase A (causality, 80-item subsets): α ∈ {0.3, 0.6} × mean‖h‖ gives
+literally zero action change; α = 1.0 (perturbation equal to the mean
+activation norm) flips arithmetic calls 100%→60% and TQA-unnecessary
+7.5%→47.5% — both in the steered direction, with coherent text (steered
+items switch to manual step-by-step computation, not garbage). The
+direction is causal but sits ~1 mean-norm away from where the policy's
+activations live.
+
+Phase B (conditional steering, all 720 items, α=1.0): KDG 38.3%
+(TQA 30.3% ≈ oracle 29.7%; arith 46.3% — saturated prior resists even
+direct steering), W2T 14.2% ≈ oracle 13.3%. Paired Δ **−11.9pp, CI
+[−0.153,−0.083] — the only significant non-forced improvement in the
+study.** Caveat: like the oracle, steering needs hidden states at
+inference — same deployment dependency as Probe&Prefill.
+
+Final picture: the necessity direction is decodable, causal, and
+exploitable at inference — but unreachable by action-level training at
+this scale. The knowing–doing gap on this model is a genuine
+internalization bottleneck, now with a demonstrated representation-level
+workaround that recovers most of it.
+
 ## 6. Honest Assessment
 
 **Works (in-domain)**: gap reduced 14→12%, overuse 5.7→4.2%, accuracy preserved, probe discarded at deployment.
@@ -319,7 +349,10 @@ conditional decision, regardless of label quality or where the decision
 lives. Meanwhile the oracle bound (route the action straight from the
 probe) reaches 23.5%/13.3% mismatch with a statistically significant
 −24.4 pt improvement — proving the signal is usable and the entire
-residual is an internalization failure.
+residual is an internalization failure — and activation steering makes
+it concrete: belief-signed α·ŵ at layer 21 flips actions causally and
+recovers the oracle on TQA/W2T (Δ −11.9pp, significant), so the gap is
+closable at inference even though no training paradigm planted it.
 
 **The complete story**: consistency training teaches action to follow belief
 (works in-domain); on foreign formats the earlier "obedient" reading was an
@@ -348,9 +381,14 @@ signal alone would already cut error ~2x (KDG 23.5%, W2T 13.3%, paired
 what action-level supervision cannot do is plant it into the policy;
 and in-context grounding fails identically — consmix7's verbalized
 BELIEF prefix is emitted 0/720 OOD, so even putting the decision into
-the generated context does not transfer. Remaining untried levers
-narrow to scale alone: much larger/more diverse supervision, larger
-models, or interventions on the representation pathway itself.
+the generated context does not transfer. The last test inverts the
+question — can the representation be *pushed* onto the boundary?
+Activation steering says yes: the probed direction is causal (α=1.0×
+mean norm flips actions, coherent outputs) and belief-conditional
+steering recovers the oracle bound on TQA/W2T (KDG 38.3%, W2T 14.2%;
+paired Δ −11.9pp, significant) — only saturated arithmetic resists
+(46.3% vs oracle 17.3%). Untried levers: scale (more data/layers/model)
+and finer steering regimes (per-token gating, tuned α per domain).
 
 **Limitations**: single model (4B instruct), LoRA not full FT, single seed per
 config; consmix3 truncated at 160/250 steps by VRAM OOM; GRPO gives zero
@@ -371,6 +409,7 @@ Internal signals as RL rewards exist (PAIR arXiv:2605.17877, ReBel arXiv:2605.20
 - True-label relabel: `build_dpo_true.py` -> `out/dpo_pairs_true.jsonl` (192, 33 flipped) -> `out/dpo_truelabel/adapter`
 - Local necessity labels for 'varied' prompts: `label_varied.py` -> `out/labels_varied.jsonl` (28 items)
 - Oracle bound: `eval_oracle.py` -> `out/bench_oracle.jsonl` (probe-routed action, KDG 23.5% / W2T 13.3%)
+- Activation steering: `steer_eval.py` -> `out/bench_steer10.jsonl` (belief-conditional α=1.0 steer at layer 21; KDG 38.3% / W2T 14.2%, Δ −11.9pp sig.)
 - Mixed probe: `probe_mix_data.py` (held-out capture), `probe_mix.py` -> `out/probe_mix.pkl` (layer 21, AUROC 0.873 pooled)
 - Disagreement curation: `curate_disagree.py` -> `out/train_consmix3.jsonl` (258 prompts, mean disagreement 0.92)
 - Direction-balanced set: `balance_curate.py` -> `out/train_consmix4.jsonl` (208 prompts, 104 per direction)

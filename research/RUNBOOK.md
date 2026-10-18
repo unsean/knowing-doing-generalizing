@@ -73,6 +73,14 @@ Each evaluated via:
   `python eval_oracle.py --tag oracle --pair_vs base`
 -> out/bench_oracle.jsonl (KDG 23.5%, W2T 13.3%; paired Δ −24.4 pts)
 
+## Activation steering (probe direction, causal)
+  `PYTHONUTF8=1 python steer_eval.py --phase causal`            # alpha sweep
+  `PYTHONUTF8=1 python steer_eval.py --phase full --alpha 1.0 --tag steer10`
+-> out/bench_steer10.jsonl (KDG 38.3%, W2T 14.2%; Δ −11.9pp, significant)
+Steering hook: adds sign(belief)·α·ŵ to model.model.layers[20] output
+(== hidden_states[21]); α in units of mean layer-21 activation norm
+(≈50). α≤0.6 has zero effect; α=1.0 flips actions causally.
+
 ## Notes
 - web_search is a dummy tool (returns "No results"); necessity is about the
   decision, not tool output. calculator executes real Python arithmetic.

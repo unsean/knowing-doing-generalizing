@@ -11,7 +11,8 @@ We investigate whether reinforcement learning (GRPO) with an internal belief con
 - **Knowing**: tool necessity is linearly decodable from hidden states (AUROC 0.990 in-domain, 0.873 pooled cross-distribution).
 - **Doing**: consistency reward improves in-domain decisions (mismatch 14%→12%, overuse 5.7%→4.2%) while task-only reward yields zero gradient under tool-call saturation.
 - **Generalizing**: the learned behavior does not transfer (paired Δ ≈ 0, n = 720) — and the diagnosis survives a six-configuration falsification chain across three supervision paradigms (GRPO reward, constructed DPO pairs, verbalized-belief SFT): signal density, directional balance, optimizer class, and label noise are all ruled out. Every variant converges to a shifted global call-rate prior, never a conditional decision.
-- **Oracle bound**: routing actions directly from the calibrated probe at inference halves the error (KDG 23.5%, W2T 13.3%; paired Δ −24.4pp, the only significant improvement) — the decoded boundary is *usable*, so the residual gap is entirely an **internalization bottleneck**, not an instrument or data failure.
+- **Oracle bound**: routing actions directly from the calibrated probe at inference halves the error (KDG 23.5%, W2T 13.3%; paired Δ −24.4pp) — the decoded boundary is *usable*, so the residual gap is entirely an **internalization bottleneck**, not an instrument or data failure.
+- **Activation steering (positive result)**: the probed direction is *causal* — a mean-norm push along ŵ at layer 21 flips actions in the steered direction (sub-mean-norm pushes do nothing). Belief-conditional steering recovers the oracle on TruthfulQA and When2Tool (KDG 38.3%, W2T 14.2%; paired Δ −11.9pp, the study's only significant non-forced improvement) — only the saturated arithmetic prior resists.
 
 ## Structure
 
@@ -34,6 +35,7 @@ research/            # all code
   eval_final.py      # held-out local evaluation
   eval_benchmark.py  # paired KDG/W2T benchmark evaluation + bootstrap CI
   eval_oracle.py     # probe-routed oracle bound (no training)
+  steer_eval.py      # activation steering along probe direction
   make_figures.py    # paper figures from bench records
   out/               # adapters, probes, eval records, figures (*.npz not tracked)
   PAPER.md           # paper draft (kept private)
