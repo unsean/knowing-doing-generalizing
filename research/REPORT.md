@@ -84,13 +84,13 @@ Task-only RL reward was **flat (std=0)**: model already achieves ~100% task accu
 Both adapters evaluated on the ORIGINAL benchmark items — same items as the
 pre-training gap measurement, necessity labels ground-truthed by the papers:
 
-| Benchmark (n) | Base | Cons λ=0.3 | ConsMix λ=0.3 | ConsMix2 λ=0.3 | ConsMix3 λ=0.3 | ConsMix4 λ=0.3 | ConsMix5 DPO | ConsMix6 DPO-true |
-|---|---|---|---|---|---|---|---|---|---|
-| KDG (600) | 47.2% | 47.0% | 47.2% | 46.8% | **45.8%** | 48.2% | **45.2%** | 45.5% |
-| └ arith (300) | 49.7% | 49.0% | 49.7% | 49.3% | **41.7%** | 49.7% | 49.3% | 49.7% |
-| └ TQA (300) | 44.7% | 45.0% | 44.7% | 44.3% | 50.0% | 46.7% | **41.0%** | **41.3%** |
-| W2T (120) | 41.7% | 41.7% | 40.8% | 41.7% | **40.0%** | 40.0% | **40.8%** | 41.7% |
-| **Paired bootstrap (720 shared)** | — | **-0.001 [-0.008,+0.006]** | -0.001 [-0.007,+0.003] | **-0.003 [-0.008,+0.003]** | **-0.014 [-0.061,+0.036]** | +0.006 [-0.035,+0.049] | **-0.018 [-0.050,+0.015]** | -0.014 [-0.033,+0.007] |
+| Benchmark (n) | Base | Cons λ=0.3 | ConsMix λ=0.3 | ConsMix2 λ=0.3 | ConsMix3 λ=0.3 | ConsMix4 λ=0.3 | ConsMix5 DPO | ConsMix6 DPO-true | ConsMix7 SFT-verb |
+|---|---|---|---|---|---|---|---|---|---|---|
+| KDG (600) | 47.2% | 47.0% | 47.2% | 46.8% | **45.8%** | 48.2% | **45.2%** | 45.5% | **45.2%** |
+| └ arith (300) | 49.7% | 49.0% | 49.7% | 49.3% | **41.7%** | 49.7% | 49.3% | 49.7% | 50.0% |
+| └ TQA (300) | 44.7% | 45.0% | 44.7% | 44.3% | 50.0% | 46.7% | **41.0%** | **41.3%** | **40.3%** |
+| W2T (120) | 41.7% | 41.7% | 40.8% | 41.7% | **40.0%** | 40.0% | **40.8%** | 41.7% | **40.0%** |
+| **Paired bootstrap (720 shared)** | — | **-0.001 [-0.008,+0.006]** | -0.001 [-0.007,+0.003] | **-0.003 [-0.008,+0.003]** | **-0.014 [-0.061,+0.036]** | +0.006 [-0.035,+0.049] | **-0.018 [-0.050,+0.015]** | -0.014 [-0.033,+0.007] | **-0.019 [-0.043,+0.006]** |
 
 Action-flip analysis: cons flips 7/720 (1.0%), consmix 3/720 (0.4%), consmix2
 4/720 (0.6%) — the LoRA adaptation is largely inert on foreign prompt formats,
@@ -105,6 +105,8 @@ estimate of all variants but still a CI crossing zero (see §5.8).
 **consmix6 (DPO true-label) flips 54/720 (7.5%)** — identical pairs relabeled
 by ground-truth necessity (ruling out probe label noise); same global drift
 (see §5.9).
+**consmix7 (verbalized-belief SFT) flips 74/720 (10.3%)** — the BELIEF prefix
+never transfers (0/720 emitted) and behavior drifts global again (see §5.11).
 
 ### Root-cause decomposition (KEY FINDING)
 
@@ -268,6 +270,31 @@ DPO truth-labeled) failed to internalize any of it. The gap is an
 *internalization* bottleneck: decodable signal exists, action-level
 supervision cannot plant it.
 
+## 5.11 ConsMix7 — verbalized-belief SFT: the prefix never transfers
+
+The last structurally distinct lever: instead of pushing the decision into
+weights, put it INTO the generated context — SFT on completions of the
+form "BELIEF: call\n<tool_call>..." / "BELIEF: no-call\n<answer>" over the
+same 192 true-labeled prompts (`build_sft_data.py`, `sft_train.py`,
+completion-only loss, LoRA r=16, 3 epochs). If the model learned to
+verbalize necessity first, the action could condition on an explicit
+in-context signal — a mechanism untouched by GRPO/DPO.
+
+**Result: the verbalization step itself does not transfer.** The BELIEF
+prefix appears in 0/720 eval outputs — on OOD items the model skips the
+verbalization entirely and emits the action directly, and the residual
+behavior is the same global drift as every weight-level method: 74/720
+flips, arith saturated at 100% calls, TQA call rate swung down to 39.7%
+(missed-call 50.7%), KDG 45.2%, W2T 40.0%, paired delta -0.019,
+CI [-0.043,+0.006] — tied for the best point estimate, still not
+significant. This is the cleanest falsification of the paradigm: the
+in-context mechanism was never even engaged out-of-domain.
+
+The study's experiment space is now exhausted: three supervision paradigms
+(reward, preference, verbalization), six configurations, two label sources
+— all converge to the same global-prior drift while the oracle bound
+(23.5%/13.3%) sits far below every trained policy.
+
 ## 6. Honest Assessment
 
 **Works (in-domain)**: gap reduced 14→12%, overuse 5.7→4.2%, accuracy preserved, probe discarded at deployment.
@@ -283,13 +310,16 @@ over-calling regime (consmix5: 151/720 flips, only 77/720 different from
 consmix4) with the best point estimate (−1.8 pts) but a CI still crossing
 zero. And relabeling those same pairs with GROUND-TRUTH necessity —
 removing the ~17% label noise entirely — changes nothing (consmix6: 54/720
-flips, KDG 45.5%, CI [−0.033,+0.007]). Four configurations, one failure
-mode: action-level supervision shifts a global call-rate prior, not a
-conditional decision, regardless of label quality. Meanwhile the oracle
-bound (route the action straight from the probe) reaches 23.5%/13.3%
-mismatch with a statistically significant −24.4 pt improvement — proving
-the signal is usable and the entire residual is an internalization
-failure.
+flips, KDG 45.5%, CI [−0.033,+0.007]). And in-context grounding fails
+too: consmix7's verbalized-belief SFT never emits the BELIEF prefix OOD
+(0/720) and drifts like everything else (74/720 flips). Six
+configurations across three supervision paradigms, one failure mode:
+action-level supervision shifts a global call-rate prior, not a
+conditional decision, regardless of label quality or where the decision
+lives. Meanwhile the oracle bound (route the action straight from the
+probe) reaches 23.5%/13.3% mismatch with a statistically significant
+−24.4 pt improvement — proving the signal is usable and the entire
+residual is an internalization failure.
 
 **The complete story**: consistency training teaches action to follow belief
 (works in-domain); on foreign formats the earlier "obedient" reading was an
@@ -315,10 +345,12 @@ representations do not expose it OOD, or action-level supervision
 structurally cannot carve it. The oracle bound sharpens this: the decoded
 signal alone would already cut error ~2x (KDG 23.5%, W2T 13.3%, paired
 Δ −24.4 pts, significant) — so the information is present and actionable;
-what action-level supervision cannot do is plant it into the policy.
-Remaining untried levers: in-context belief grounding (verbalized
-necessity before acting), much larger/more diverse supervision, or
-interventions on the representation pathway itself.
+what action-level supervision cannot do is plant it into the policy;
+and in-context grounding fails identically — consmix7's verbalized
+BELIEF prefix is emitted 0/720 OOD, so even putting the decision into
+the generated context does not transfer. Remaining untried levers
+narrow to scale alone: much larger/more diverse supervision, larger
+models, or interventions on the representation pathway itself.
 
 **Limitations**: single model (4B instruct), LoRA not full FT, single seed per
 config; consmix3 truncated at 160/250 steps by VRAM OOM; GRPO gives zero
