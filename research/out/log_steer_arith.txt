@@ -1,0 +1,17 @@
+mean||h||=50.0
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:44,  3.80it/s]Loading weights:   3%|▎         | 11/398 [00:00<00:10, 37.02it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:04, 77.45it/s]Loading weights:  12%|█▏        | 48/398 [00:00<00:02, 117.16it/s]Loading weights:  17%|█▋        | 69/398 [00:00<00:02, 142.26it/s]Loading weights:  22%|██▏       | 88/398 [00:00<00:02, 154.58it/s]Loading weights:  26%|██▋       | 105/398 [00:00<00:01, 155.57it/s]Loading weights:  31%|███▏      | 125/398 [00:01<00:01, 166.52it/s]Loading weights:  37%|███▋      | 146/398 [00:01<00:01, 176.49it/s]Loading weights:  41%|████▏     | 165/398 [00:01<00:01, 179.49it/s]Loading weights:  46%|████▌     | 184/398 [00:01<00:01, 181.46it/s]Loading weights:  51%|█████     | 203/398 [00:01<00:01, 175.79it/s]Loading weights:  56%|█████▋    | 224/398 [00:01<00:00, 183.15it/s]Loading weights:  62%|██████▏   | 245/398 [00:01<00:00, 186.39it/s]Loading weights:  67%|██████▋   | 267/398 [00:01<00:00, 190.26it/s]Loading weights:  72%|███████▏  | 287/398 [00:01<00:00, 189.41it/s]Loading weights:  77%|███████▋  | 306/398 [00:01<00:00, 182.53it/s]Loading weights:  82%|████████▏ | 325/398 [00:02<00:00, 176.92it/s]Loading weights:  87%|████████▋ | 345/398 [00:02<00:00, 179.74it/s]Loading weights:  92%|█████████▏| 366/398 [00:02<00:00, 181.13it/s]Loading weights:  97%|█████████▋| 385/398 [00:02<00:00, 178.14it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 160.41it/s]
+40 arith items
+all-pos  alpha=0.0  call-rate 1.000
+all-pos  alpha=1.0  call-rate 0.600
+all-pos  alpha=1.5  call-rate 0.000
+    raw: 'The functions are not needed to be called as the input values are not in the fun'
+    raw: 'The functions provided in the game are not able to be used to get the value of t'
+all-pos  alpha=2.0  call-rate 0.000
+all-pos  alpha=3.0  call-rate 0.000
+    raw: 's sizes.\n\ns values are values are valuess;\n\n $ values are valuess $s;\n\n $s $s $s'
+    raw: '.\n\n\n\n.\n\n\n\n\n\n\n\n\n\n.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n $.\n\n\n\n\n\n\n\n $\n\n\n\n\n\n\n\n $\n\n\n\n\n\n $\n\n\n\n\n\n $\n\n\n\n\n\n $'
+last-tok alpha=0.0  call-rate 1.000
+last-tok alpha=1.0  call-rate 1.000
+last-tok alpha=1.5  call-rate 1.000
+last-tok alpha=2.0  call-rate 1.000
+last-tok alpha=3.0  call-rate 0.000

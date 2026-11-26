@@ -319,11 +319,25 @@ direct steering), W2T 14.2% ≈ oracle 13.3%. Paired Δ **−11.9pp, CI
 study.** Caveat: like the oracle, steering needs hidden states at
 inference — same deployment dependency as Probe&Prefill.
 
+Phase C (arith dose–response, `steer_arith_sweep.py` + `steer_arith_fine.py`,
+40 arith-necessary items): pushing −ŵ at all positions, α = 1.0 → 60%
+calls and 1.1 → 45% calls, both coherent (model writes the expression in
+LaTeX, computes manually); α = 1.2 → 10% calls with degradation starting;
+α ≥ 1.3 → 0% calls AND collapsed generation (degenerate meta-commentary
+"The functions are not needed to evaluate the expression" at 1.3–2.0,
+pure gibberish at 3.0). Last-token-only steering: zero effect at α ≤ 2.0,
+gibberish at 3.0. Conclusions: the arith always-call prior is **global**
+(distributed across positions, not at the decision point) and **not
+separable from coherent generation** — the coherent suppression ceiling
+(α ≈ 1.1, ~45% residual calls) can't reach oracle's 17.3%. Arith is the
+only domain where closing the gap requires breaking the model.
+
 Final picture: the necessity direction is decodable, causal, and
 exploitable at inference — but unreachable by action-level training at
-this scale. The knowing–doing gap on this model is a genuine
-internalization bottleneck, now with a demonstrated representation-level
-workaround that recovers most of it.
+this scale, and only partially reachable by representation pressure
+(saturated priors resist). The knowing–doing gap on this model is a
+genuine internalization bottleneck, now with a demonstrated
+representation-level workaround that recovers most of it.
 
 ## 6. Honest Assessment
 
@@ -410,6 +424,7 @@ Internal signals as RL rewards exist (PAIR arXiv:2605.17877, ReBel arXiv:2605.20
 - Local necessity labels for 'varied' prompts: `label_varied.py` -> `out/labels_varied.jsonl` (28 items)
 - Oracle bound: `eval_oracle.py` -> `out/bench_oracle.jsonl` (probe-routed action, KDG 23.5% / W2T 13.3%)
 - Activation steering: `steer_eval.py` -> `out/bench_steer10.jsonl` (belief-conditional α=1.0 steer at layer 21; KDG 38.3% / W2T 14.2%, Δ −11.9pp sig.)
+- Arith steering sweeps: `steer_arith_sweep.py` (α×position grid) + `steer_arith_fine.py` (fine α) -> `out/log_steer_{arith,fine}.txt` (coherent ceiling α≈1.1; arith prior global + inseparable from coherent generation)
 - Mixed probe: `probe_mix_data.py` (held-out capture), `probe_mix.py` -> `out/probe_mix.pkl` (layer 21, AUROC 0.873 pooled)
 - Disagreement curation: `curate_disagree.py` -> `out/train_consmix3.jsonl` (258 prompts, mean disagreement 0.92)
 - Direction-balanced set: `balance_curate.py` -> `out/train_consmix4.jsonl` (208 prompts, 104 per direction)
