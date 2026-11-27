@@ -13,5 +13,6 @@ checkpoint-*/
 
 # paper draft kept private
 research/PAPER.md
+research/REPORT.md
 research/paper.tex
 research/out/grpo_consmix4/adapter/adapter_model.safetensors
