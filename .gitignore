@@ -19,3 +19,7 @@ research/out/grpo_consmix4/adapter/adapter_model.safetensors
 
 # large adapter weights (hosted on HuggingFace instead)
 **/adapter_model.safetensors
+
+# paper submission files (private coursework)
+ORION LOCAL LLM.docx
+make_paper*.py
