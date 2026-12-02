@@ -1,0 +1,45 @@
+192 examples (nec=1: 82)
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:38,  4.05it/s]Loading weights:   3%|▎         | 11/398 [00:00<00:09, 39.07it/s]Loading weights:   7%|▋         | 27/398 [00:00<00:04, 77.30it/s]Loading weights:  12%|█▏        | 48/398 [00:00<00:03, 115.51it/s]Loading weights:  17%|█▋        | 69/398 [00:00<00:02, 138.62it/s]Loading weights:  21%|██▏       | 85/398 [00:00<00:02, 144.80it/s]Loading weights:  26%|██▌       | 102/398 [00:00<00:01, 148.51it/s]Loading weights:  30%|██▉       | 119/398 [00:01<00:01, 151.51it/s]Loading weights:  34%|███▍      | 135/398 [00:01<00:01, 150.02it/s]Loading weights:  38%|███▊      | 152/398 [00:01<00:01, 154.35it/s]Loading weights:  42%|████▏     | 169/398 [00:01<00:01, 155.83it/s]Loading weights:  48%|████▊     | 190/398 [00:01<00:01, 166.97it/s]Loading weights:  52%|█████▏    | 207/398 [00:01<00:01, 167.25it/s]Loading weights:  57%|█████▋    | 225/398 [00:01<00:01, 164.73it/s]Loading weights:  62%|██████▏   | 246/398 [00:01<00:00, 174.63it/s]Loading weights:  67%|██████▋   | 267/398 [00:01<00:00, 179.87it/s]Loading weights:  72%|███████▏  | 286/398 [00:01<00:00, 178.41it/s]Loading weights:  76%|███████▋  | 304/398 [00:02<00:00, 173.50it/s]Loading weights:  81%|████████  | 322/398 [00:02<00:00, 166.21it/s]Loading weights:  85%|████████▌ | 339/398 [00:02<00:00, 165.63it/s]Loading weights:  89%|████████▉ | 356/398 [00:02<00:00, 163.38it/s]Loading weights:  95%|█████████▍| 377/398 [00:02<00:00, 168.91it/s]Loading weights:  99%|█████████▉| 394/398 [00:02<00:00, 164.84it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 150.52it/s]
+belief probe layer 21, action layer 35
+max seq len 739
+calibrating...
+belief z: mean 0.01 std 7.15 | action z: mean -6.81 std 7.45
+72 opt steps
+step 1/72 loss 0.649 ce 0.649 cons 1.471
+step 2/72 loss 1.031 ce 1.031 cons 1.392
+step 4/72 loss 0.976 ce 0.976 cons 1.375
+step 6/72 loss 0.781 ce 0.781 cons 1.357
+step 8/72 loss 0.668 ce 0.668 cons 1.245
+step 10/72 loss 0.618 ce 0.618 cons 1.224
+step 12/72 loss 0.645 ce 0.645 cons 1.098
+step 14/72 loss 0.900 ce 0.900 cons 1.106
+step 16/72 loss 0.543 ce 0.543 cons 1.023
+step 18/72 loss 0.580 ce 0.580 cons 1.309
+step 20/72 loss 0.685 ce 0.685 cons 1.299
+step 22/72 loss 0.540 ce 0.540 cons 0.907
+step 24/72 loss 0.419 ce 0.419 cons 0.893
+step 26/72 loss 0.288 ce 0.288 cons 1.026
+step 28/72 loss 0.388 ce 0.388 cons 0.777
+step 30/72 loss 0.485 ce 0.485 cons 0.802
+step 32/72 loss 0.343 ce 0.343 cons 0.942
+step 34/72 loss 0.381 ce 0.381 cons 0.592
+step 36/72 loss 0.164 ce 0.164 cons 0.711
+step 38/72 loss 0.287 ce 0.287 cons 0.896
+step 40/72 loss 0.078 ce 0.078 cons 0.924
+step 42/72 loss 0.271 ce 0.271 cons 0.768
+step 44/72 loss 0.594 ce 0.594 cons 0.861
+step 46/72 loss 0.172 ce 0.172 cons 0.744
+step 48/72 loss 0.325 ce 0.325 cons 0.942
+step 50/72 loss 0.586 ce 0.586 cons 0.748
+step 52/72 loss 0.195 ce 0.195 cons 0.916
+step 54/72 loss 0.383 ce 0.383 cons 0.799
+step 56/72 loss 0.064 ce 0.064 cons 0.759
+step 58/72 loss 0.294 ce 0.294 cons 0.915
+step 60/72 loss 0.330 ce 0.330 cons 0.862
+step 62/72 loss 0.303 ce 0.303 cons 0.786
+step 64/72 loss 0.198 ce 0.198 cons 0.692
+step 66/72 loss 0.351 ce 0.351 cons 0.882
+step 68/72 loss 0.254 ce 0.254 cons 0.720
+step 70/72 loss 0.333 ce 0.333 cons 0.754
+step 72/72 loss 0.339 ce 0.339 cons 0.920
+saved adapter -> out/repr_ctrl/adapter

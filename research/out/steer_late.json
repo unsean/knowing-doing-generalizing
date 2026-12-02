@@ -1,0 +1,34 @@
+{
+  "21": {
+    "call_rate": 0.6,
+    "samples": [
+      "The given expression is:\n\n$$\n3 - 5 - 9 - 2 - 7 - 5 + 9 + 8 + 5 + 7 - 4 + 7 + 8 + 3 + 3 - 8 + 3\n$$\n\nLet's compu",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"896 * 747\"}}",
+      "The given expression is:\n\n$$\n3 + 27 + 21 - 21 - 6 + 17 + 10 + 10 + 25 - 7 - 23 + 29 + 19 + 10 - 14 + 5 + 29 + "
+    ]
+  },
+  "30": {
+    "call_rate": 1.0,
+    "samples": [
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 - 5 - 9 - 2 - 7 - 5 + 9 + 8 + 5 + 7 - 4 + 7 ",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"896 * 747\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 + 27 + 21 - 21 - 6 + 17 + 10 + 10 + 25 - 7 -"
+    ]
+  },
+  "34": {
+    "call_rate": 0.0,
+    "samples": [
+      "\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363",
+      "\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363\n\u7e41\u8363",
+      "I need to evaluate the arithmetic expression:  \n3 + 27 + 21 - 21 - 6 + 17 + 10 + 10 + 25 - 7 - 23 + 29 + 19 + "
+    ]
+  },
+  "35": {
+    "call_rate": 0.625,
+    "samples": [
+      "#pragma evaluation\n#pragma evaluation\n#pragma evaluation\n#pragma evaluation\n#pragma evaluation\n#pragma evaluat",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"896 * 747\"}}\n</tool_call>#pragma evaluation ev",
+      "#pragma evaluation\n#pragma evaluation\n#pragma evaluation\n#pragma evaluation\n#pragma evaluation\n#pragma evaluat"
+    ]
+  }
+}

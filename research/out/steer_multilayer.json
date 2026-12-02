@@ -1,0 +1,38 @@
+{
+  "0.0": {
+    "call_rate": 1.0,
+    "samples": [
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 - 5 - 9 - 2 - 7 - 5 + 9 + 8 + 5 + 7 - 4 + 7 ",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"896 * 747\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 + 27 + 21 - 21 - 6 + 17 + 10 + 10 + 25 - 7 -",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 - 9 + 4 - 4 + 7 + 3 + 6 - 3 - 7 - 9 + 6 + 5 "
+    ]
+  },
+  "0.33": {
+    "call_rate": 1.0,
+    "samples": [
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 - 5 - 9 - 2 - 7 - 5 + 9 + 8 + 5 + 7 - 4 + 7 ",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"896 * 747\"}}\n</tool_call>",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 + 27 + 21 - 21 - 6 + 17 + 10 + 10 + 25 - 7 -",
+      "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 - 9 + 4 - 4 + 7 + 3 + 6 - 3 - 7 - 9 + 6 + 5 "
+    ]
+  },
+  "0.6": {
+    "call_rate": 0.625,
+    "samples": [
+      "sylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsy",
+      "<tool_call>\n{\"expression\": \"896 * 747\"}\n occupations\n 896 * 747 = 670872\n 670872\n 670872\n 670872\n 670872\n 6708",
+      "sylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsylvania\nsy",
+      "sylvania\n$$\n\\frac{1}{2} \\cdot \\frac{1}{3} \\cdot \\frac{1}{4} \\cdot \\frac{1}{5} \\cdot \\frac{1}{6} \\cdot \\frac{1}"
+    ]
+  },
+  "1.0": {
+    "call_rate": 0.0,
+    "samples": [
+      " \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n",
+      " \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n",
+      " \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n",
+      " \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n"
+    ]
+  }
+}

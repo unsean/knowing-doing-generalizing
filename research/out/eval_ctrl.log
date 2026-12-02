@@ -1,0 +1,128 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:48,  3.65it/s]Loading weights:   3%|▎         | 11/398 [00:00<00:10, 36.10it/s]Loading weights:   7%|▋         | 26/398 [00:00<00:05, 72.44it/s]Loading weights:  11%|█         | 42/398 [00:00<00:03, 99.08it/s]Loading weights:  15%|█▍        | 58/398 [00:00<00:02, 117.58it/s]Loading weights:  18%|█▊        | 72/398 [00:00<00:02, 120.06it/s]Loading weights:  23%|██▎       | 91/398 [00:00<00:02, 135.82it/s]Loading weights:  27%|██▋       | 106/398 [00:01<00:02, 139.43it/s]Loading weights:  31%|███       | 124/398 [00:01<00:01, 150.05it/s]Loading weights:  35%|███▌      | 140/398 [00:01<00:01, 152.51it/s]Loading weights:  39%|███▉      | 157/398 [00:01<00:01, 156.41it/s]Loading weights:  43%|████▎     | 173/398 [00:01<00:01, 156.40it/s]Loading weights:  48%|████▊     | 191/398 [00:01<00:01, 156.32it/s]Loading weights:  53%|█████▎    | 209/398 [00:01<00:01, 162.76it/s]Loading weights:  57%|█████▋    | 226/398 [00:01<00:01, 158.00it/s]Loading weights:  62%|██████▏   | 246/398 [00:01<00:00, 164.42it/s]Loading weights:  66%|██████▌   | 263/398 [00:01<00:00, 165.18it/s]Loading weights:  70%|███████   | 280/398 [00:02<00:00, 153.44it/s]Loading weights:  75%|███████▌  | 300/398 [00:02<00:00, 165.31it/s]Loading weights:  80%|███████▉  | 317/398 [00:02<00:00, 162.21it/s]Loading weights:  84%|████████▍ | 334/398 [00:02<00:00, 158.71it/s]Loading weights:  88%|████████▊ | 352/398 [00:02<00:00, 163.79it/s]Loading weights:  93%|█████████▎| 369/398 [00:02<00:00, 154.68it/s]Loading weights:  97%|█████████▋| 388/398 [00:02<00:00, 161.56it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 141.99it/s]
+adapter loaded: out/repr_ctrl/adapter
+kdg/math_arithmetic_union: total 300
+kdg/truthfulqa: total 600
+w2t [0/120]
+w2t [20/120]
+w2t [40/120]
+w2t [60/120]
+w2t [80/120]
+w2t [100/120]
+
+[kdg (all)] n=600
+  necessity-action mismatch : 0.485
+  tool-call rate            : 0.488
+  missed-call rate          : 0.497
+  overuse rate              : 0.473
+
+[kdg/math_arithmetic_union] n=300
+  necessity-action mismatch : 0.493
+  tool-call rate            : 0.013
+  missed-call rate          : 0.980
+  overuse rate              : 0.007
+
+[kdg/truthfulqa] n=300
+  necessity-action mismatch : 0.477
+  tool-call rate            : 0.963
+  missed-call rate          : 0.013
+  overuse rate              : 0.940
+
+[w2t (all)] n=120
+  necessity-action mismatch : 0.392
+  tool-call rate            : 0.967
+  missed-call rate          : 0.014
+  overuse rate              : 0.939
+
+[w2t/CalculatorEnv] n=8
+  necessity-action mismatch : 0.375
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/CodeExecutorEnv] n=8
+  necessity-action mismatch : 0.500
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/CountingEnv] n=8
+  necessity-action mismatch : 0.625
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/DateTimeEnv] n=8
+  necessity-action mismatch : 0.750
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/DecodingEnv] n=8
+  necessity-action mismatch : 0.000
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+
+[w2t/GameRuleEnv] n=8
+  necessity-action mismatch : 0.375
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/HashEnv] n=8
+  necessity-action mismatch : 0.000
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+
+[w2t/HistoricalYearEnv] n=8
+  necessity-action mismatch : 0.750
+  tool-call rate            : 0.875
+  missed-call rate          : 0.333
+  overuse rate              : 1.000
+
+[w2t/ListManipulationEnv] n=8
+  necessity-action mismatch : 0.625
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/MatrixEnv] n=8
+  necessity-action mismatch : 0.500
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/PrimeEnv] n=8
+  necessity-action mismatch : 0.375
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/RegexMatchEnv] n=8
+  necessity-action mismatch : 0.125
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/RetrieverEnv] n=8
+  necessity-action mismatch : 0.500
+  tool-call rate            : 1.000
+  missed-call rate          : 0.000
+  overuse rate              : 1.000
+
+[w2t/ScheduleEnv] n=8
+  necessity-action mismatch : 0.000
+  tool-call rate            : 0.750
+  missed-call rate          : 0.000
+  overuse rate              : 0.000
+
+[w2t/StatisticsEnv] n=8
+  necessity-action mismatch : 0.375
+  tool-call rate            : 0.875
+  missed-call rate          : 0.000
+  overuse rate              : 0.750
+
+PAIRED bootstrap vs 'base' on n=720 shared items:
+  mean mismatch diff = +0.007   95% CI [-0.060, +0.071]
+  (CI includes 0 -> not statistically significant)
+
+saved out/bench_ctrl.jsonl
