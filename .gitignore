@@ -16,3 +16,6 @@ research/PAPER.md
 research/REPORT.md
 research/paper.tex
 research/out/grpo_consmix4/adapter/adapter_model.safetensors
+
+# large adapter weights (hosted on HuggingFace instead)
+**/adapter_model.safetensors
